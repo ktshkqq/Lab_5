@@ -1,0 +1,79 @@
+[gd_scene format=3 uid="uid://vsynijuljnsy"]
+
+[ext_resource type="Script" uid="uid://dlw5cpaofb4ti" path="res://scripts/Enemy.cs" id="1_ly5gv"]
+[ext_resource type="Script" uid="uid://djnhevqaptcaa" path="res://scripts/Health.cs" id="2_82o86"]
+[ext_resource type="Script" uid="uid://mlh1olcrnnk1" path="res://scripts/StateMachine.cs" id="3_1gqeq"]
+[ext_resource type="Script" uid="uid://b2baovwf0fbgo" path="res://scripts/PatrolState.cs" id="4_ly5gv"]
+[ext_resource type="Script" uid="uid://3m60v8lqkxwr" path="res://scripts/ChaseState.cs" id="5_gr8dl"]
+[ext_resource type="Script" uid="uid://colo4xk8xj5fx" path="res://scripts/AttackState.cs" id="6_axa8o"]
+[ext_resource type="Script" uid="uid://snsbwr4kd8ne" path="res://scripts/RetreatState.cs" id="7_4iqch"]
+[ext_resource type="Script" uid="uid://4l078wel3yvq" path="res://scripts/RecoverState.cs" id="8_x3f71"]
+[ext_resource type="Script" uid="uid://c34i5vj6bymw0" path="res://scripts/DeadState.cs" id="9_ksmwx"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_joqoj"]
+albedo_color = Color(0.99998957, 0.8110037, 0.8006676, 1)
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_oq86d"]
+material = SubResource("StandardMaterial3D_joqoj")
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_govun"]
+radius = 0.51
+height = 2.01
+
+[node name="Enemy" type="CharacterBody3D" unique_id=420824688]
+script = ExtResource("1_ly5gv")
+
+[node name="Mesh" type="MeshInstance3D" parent="." unique_id=368332079]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 2, 0)
+mesh = SubResource("CapsuleMesh_oq86d")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1126487477]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 2, 0)
+shape = SubResource("CapsuleShape3D_govun")
+
+[node name="Label3D" type="Label3D" parent="." unique_id=257943444]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.8, 0)
+billboard = 1
+font_size = 90
+
+[node name="Health" type="Node" parent="." unique_id=1735495966]
+script = ExtResource("2_82o86")
+metadata/_custom_type_script = "uid://djnhevqaptcaa"
+
+[node name="StateMachine" type="Node" parent="." unique_id=2117843114 node_paths=PackedStringArray("Entity", "InitialState")]
+script = ExtResource("3_1gqeq")
+Entity = NodePath("..")
+InitialState = NodePath("PatrolState")
+metadata/_custom_type_script = "uid://mlh1olcrnnk1"
+
+[node name="PatrolState" type="Node" parent="StateMachine" unique_id=661858293]
+script = ExtResource("4_ly5gv")
+StateColor = Color(0.6566403, 1, 0.67322576, 1)
+metadata/_custom_type_script = "uid://b2baovwf0fbgo"
+
+[node name="ChaseState" type="Node" parent="StateMachine" unique_id=863441517]
+script = ExtResource("5_gr8dl")
+AttackDistance = 3.0
+StateColor = Color(0.9999998, 0.84541047, 0.38251272, 1)
+metadata/_custom_type_script = "uid://3m60v8lqkxwr"
+
+[node name="AttackState" type="Node" parent="StateMachine" unique_id=1897726393]
+script = ExtResource("6_axa8o")
+ExitDistance = 3.5
+StateColor = Color(1, 0.47229314, 0.40431708, 1)
+metadata/_custom_type_script = "uid://colo4xk8xj5fx"
+
+[node name="RetreatState" type="Node" parent="StateMachine" unique_id=1814506351]
+script = ExtResource("7_4iqch")
+StateColor = Color(0.22904179, 0.45327038, 1, 1)
+metadata/_custom_type_script = "uid://snsbwr4kd8ne"
+
+[node name="RecoverState" type="Node" parent="StateMachine" unique_id=1139496822]
+script = ExtResource("8_x3f71")
+StateColor = Color(0.47460067, 0.8564709, 0.99999994, 1)
+metadata/_custom_type_script = "uid://4l078wel3yvq"
+
+[node name="DeadState" type="Node" parent="StateMachine" unique_id=667969189]
+script = ExtResource("9_ksmwx")
+StateColor = Color(0, 0, 0, 1)
+metadata/_custom_type_script = "uid://c34i5vj6bymw0"

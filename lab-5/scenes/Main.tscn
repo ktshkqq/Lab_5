@@ -1,0 +1,30 @@
+[gd_scene format=3 uid="uid://cp864k0auxx4t"]
+
+[ext_resource type="PackedScene" uid="uid://tp7ith7wnj8h" path="res://scenes/Player.tscn" id="1_elqb8"]
+[ext_resource type="PackedScene" uid="uid://vsynijuljnsy" path="res://scenes/Enemy.tscn" id="2_rvslj"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_rvslj"]
+albedo_color = Color(0.45481503, 0.6355555, 1, 1)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_rwhe3"]
+material = SubResource("StandardMaterial3D_rvslj")
+
+[node name="Main" type="Node3D" unique_id=1770531872]
+
+[node name="Floor" type="MeshInstance3D" parent="." unique_id=1550817950]
+transform = Transform3D(30, 0, 0, 0, 30, 0, 0, 0, 30, 0, 0, 0)
+mesh = SubResource("PlaneMesh_rwhe3")
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=1559231084]
+transform = Transform3D(1, 0, 0, 0, 0.4863353, 0.8737722, 0, -0.8737722, 0.4863353, 0, 22, 13)
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=169180889]
+transform = Transform3D(1, 0, 0, 0, 0.046304666, 0.99892735, 0, -0.99892735, 0.046304666, 0, 0, 0)
+
+[node name="Player" parent="." unique_id=34453724 node_paths=PackedStringArray("Target") instance=ExtResource("1_elqb8")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.02768898, 0, 14.974073)
+Target = NodePath("../Enemy")
+
+[node name="Enemy" parent="." unique_id=420824688 node_paths=PackedStringArray("Target") instance=ExtResource("2_rvslj")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.9420347, 0, 5.4749765)
+Target = NodePath("../Player")

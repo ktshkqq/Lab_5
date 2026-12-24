@@ -1,0 +1,34 @@
+[gd_scene format=3 uid="uid://tp7ith7wnj8h"]
+
+[ext_resource type="Script" uid="uid://clj1xewyh44on" path="res://scripts/Player.cs" id="1_kpjcp"]
+[ext_resource type="Script" uid="uid://djnhevqaptcaa" path="res://scripts/Health.cs" id="2_kne1u"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_joqoj"]
+albedo_color = Color(0.99998957, 0.8110037, 0.8006676, 1)
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_oq86d"]
+material = SubResource("StandardMaterial3D_joqoj")
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_govun"]
+radius = 0.51
+height = 2.01
+
+[node name="Player" type="CharacterBody3D" unique_id=420824688]
+script = ExtResource("1_kpjcp")
+
+[node name="Mesh" type="MeshInstance3D" parent="." unique_id=368332079]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 2, 0)
+mesh = SubResource("CapsuleMesh_oq86d")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1126487477]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 2, 0)
+shape = SubResource("CapsuleShape3D_govun")
+
+[node name="Label3D" type="Label3D" parent="." unique_id=257943444]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.8, 0)
+billboard = 1
+font_size = 90
+
+[node name="Health" type="Node" parent="." unique_id=1735495966]
+script = ExtResource("2_kne1u")
+metadata/_custom_type_script = "uid://djnhevqaptcaa"
